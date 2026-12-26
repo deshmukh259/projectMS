@@ -6,7 +6,10 @@ import static org.hamcrest.Matchers.is;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.context.jdbc.Sql;
 
+@Sql("/test-data.sql")// for every time for each test it will execute the sql, given, so our test wont fail due to insert/delete by other test
+//IMP default resource is folder where it present
 public class ProductControllerTest extends AbstractIT {
 
     @Test
