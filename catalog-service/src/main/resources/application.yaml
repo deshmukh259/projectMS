@@ -5,6 +5,8 @@ spring:
     url: "${DB_URL:jdbc:postgresql://localhost:15432/postgres}"
     username: "${DB_USERNAME:postgres}"
     password: "${DB_PASSWORD:postgres}"
+catalog:
+  page-size: 10
 server:
   port: 8089
   shutdown: graceful

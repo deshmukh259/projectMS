@@ -1,0 +1,19 @@
+version: '3'
+
+tasks:
+  check:
+    desc: Check code formatting
+    cmds:
+      - ./mvnw spotless:check
+
+  apply:
+    desc: Fix code formatting
+    cmds:
+      - ./mvnw spotless:apply
+
+  format:
+    desc: Check, then apply
+    cmds:
+      - cmd: ./mvnw spotless:check
+        ignore_error: true
+      - ./mvnw spotless:apply
