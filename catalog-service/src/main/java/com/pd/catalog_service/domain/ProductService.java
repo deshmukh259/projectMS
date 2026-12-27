@@ -2,6 +2,7 @@ package com.pd.catalog_service.domain;
 
 import com.pd.catalog_service.ApplicationConfiguration;
 import com.pd.catalog_service.web.controller.ProductResult;
+import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -35,5 +36,9 @@ public class ProductService {
                 productEntities.isLast(),
                 productEntities.hasNext(),
                 productEntities.hasPrevious());
+    }
+
+    public Optional<Product> getProductByCode(String code) {
+        return productRepository.findByCode(code).map(ProductMapper::toProduct);
     }
 }
