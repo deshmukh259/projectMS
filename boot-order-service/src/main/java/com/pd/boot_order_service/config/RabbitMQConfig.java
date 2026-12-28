@@ -1,8 +1,6 @@
 package com.pd.boot_order_service.config;
 
 import org.springframework.amqp.core.*;
-import org.springframework.amqp.rabbit.connection.ConnectionFactory;
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.amqp.support.converter.JacksonJsonMessageConverter;
 import org.springframework.amqp.support.converter.MessageConverter;
 import org.springframework.context.annotation.Bean;
@@ -71,13 +69,13 @@ public class RabbitMQConfig {
         return BindingBuilder.bind(errorOrderQueue()).to(exchange()).with(applicationProperties.errorOrdersQueue());
     }
 
-//    @Bean
-//    public RabbitTemplate rabbitTemplate(ConnectionFactory connectionFactory, JsonMapper jsonMapper) {
-//        final var rabbitTemplate = new RabbitTemplate(connectionFactory);
-//        rabbitTemplate.setMessageConverter(new JacksonJsonMessageConverter(jsonMapper));
-//        System.out.println("rabbitTemplate = " + rabbitTemplate);
-//        return rabbitTemplate;
-//    }
+    //    @Bean
+    //    public RabbitTemplate rabbitTemplate(ConnectionFactory connectionFactory, JsonMapper jsonMapper) {
+    //        final var rabbitTemplate = new RabbitTemplate(connectionFactory);
+    //        rabbitTemplate.setMessageConverter(new JacksonJsonMessageConverter(jsonMapper));
+    //        System.out.println("rabbitTemplate = " + rabbitTemplate);
+    //        return rabbitTemplate;
+    //    }
 
     @Bean
     public MessageConverter jsonMessageConverter(JsonMapper jsonMapper) {
