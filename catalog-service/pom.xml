@@ -147,6 +147,7 @@
 				<configuration>
 					<image>
 						<name>${dockerImageName}</name>
+						<createdDate>now</createdDate>
 					</image>
 				</configuration>
 				<executions>
