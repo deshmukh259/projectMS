@@ -51,7 +51,7 @@ public class ProductControllerTest extends AbstractIT {
     }
 
     @Test
-    void sholudReturnNotFoundWhenProductCodeNotExist(){
+    void sholudReturnNotFoundWhenProductCodeNotExist() {
 
         RestAssured.given()
                 .contentType(ContentType.JSON)
@@ -59,6 +59,6 @@ public class ProductControllerTest extends AbstractIT {
                 .get("/api/products/4444")
                 .then()
                 .statusCode(404)
-                .body("title",is("Product Not Found"));
+                .body("title", is("Product Not Found"));
     }
 }
