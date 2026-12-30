@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 public class RabbitListener {
 
     @org.springframework.amqp.rabbit.annotation.RabbitListener(queues = "${orders.new-orders-queue}")
-    public void hnadleNewOrder(MyPayload payload) {
+    public void handleNewOrder(MyPayload payload) {
         System.out.println("new order payload = " + payload.content());
     }
 
