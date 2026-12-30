@@ -1,5 +1,8 @@
 package com.pd.boot_order_service.domain;
 
+import com.pd.boot_order_service.domain.models.CreateOrderRequest;
+import com.pd.boot_order_service.domain.models.CreateOrderResponse;
+import com.pd.boot_order_service.domain.models.OrderEntity;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,5 +16,13 @@ public class OrderService {
 
     public OrderService(OrderRepository orderRepository) {
         this.orderRepository = orderRepository;
+    }
+
+    public CreateOrderResponse createOrder(String userName, CreateOrderRequest request) {
+        OrderEntity orderEntity = OrderMapper.convertToEntity(request);
+        orderEntity.setUserName(userName);
+        OrderEntity savedEntity = orderRepository.save(orderEntity);
+        log.info("Created order with orderNumber {}", savedEntity.getOrderNumber());
+        return new CreateOrderResponse(savedEntity.getOrderNumber());
     }
 }

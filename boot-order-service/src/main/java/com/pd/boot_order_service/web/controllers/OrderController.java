@@ -27,7 +27,7 @@ class OrderController {
     CreateOrderResponse createOrder(@Valid @RequestBody CreateOrderRequest request) {
 
         String userName = securityService.getLoginUserName();
-        log.info("Created order for user : {}", userName);
+        log.info("Create order for user : {}", userName);
         return orderService.createOrder(userName, request);
     }
 }
