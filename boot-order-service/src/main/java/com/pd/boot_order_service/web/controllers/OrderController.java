@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/orders")
 @Slf4j
-class OrderController {
+public class OrderController {
 
     private final OrderService orderService;
     private final SecurityService securityService;
