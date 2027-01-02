@@ -25,10 +25,10 @@ public class OrderValidator {
                     .orElseThrow(() -> new InvalidOrderException("Invalid product code : " + item.code()));
             if (item.price().compareTo(product.price()) != 0) {
                 log.error(
-                        "Product price not matching, actial price  :{} and received price {}",
+                        "Product price not matching, actual price  :{} and received price {}",
                         product.price(),
                         item.price());
-                throw new InvalidOrderException("Product proce not matching, code :" + item.code());
+                throw new InvalidOrderException("Product price not matching, code :" + item.code());
             }
         }
     }
