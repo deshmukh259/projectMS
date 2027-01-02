@@ -67,3 +67,47 @@ A step-by-step walkthrough of implementing and testing the **Create Order API** 
 ## 8. Planned Follow-Ups (47:06-48:41)
 
 *   **Upcoming Enhancements**: Future steps cover validating product codes and prices against the catalog service, adding Resilience4j circuit breakers and retries, and publishing order-created events to RabbitMQ (47:06-48:41).
+
+# Circuit breaker
+
+
+resilience4j:
+retry:
+backends:
+catalog-service:
+max-attempts: 5
+wait-duration: 2s
+retry-exception-predicate: com.pd.boot_order_service.web.exception.Ignore4xxPredicate # this will ignore bad request from retries
+ignore-exceptions: # [o not retry when the circuit is open] here this is very important , when circuit is open that tim it will wait for 4*2 sec  when we provide  ignore-exceptions then it will not wait , it will immediately return without wait
+- io.github.resilience4j.circuitbreaker.CallNotPermittedException
+circuitbreaker:
+backends:
+catalog-service:
+sliding-window-type: COUNT_BASED
+sliding-window-size: 6
+minimum-number-of-calls: 4
+wait-duration-in-open-state: 110s
+permitted-number-of-calls-in-half-open-state: 2
+failure-rete-threshold: 50
+
+
+explanation:
+Circuit breaker properties
+Property	Meaning
+sliding-window-type: COUNT_BASED	Judge by the last N calls
+sliding-window-size: 6	N is 6
+minimum-number-of-calls: 4	No decision before 4 recorded calls
+failure-rate-threshold: 50	Open when at least 50% fail
+wait-duration-in-open-state: 110s	Reject calls for 110s
+permitted-number-of-calls-in-half-open-state: 2	Then allow 2 trial calls to decide: close or reopen
+What happens when the catalog service is down
+Retry wraps the circuit breaker, so every attempt counts as a call. Starting with an empty window:
+1.  Attempts 1 to 4 fail, with 2s between them. The breaker opens after the 4th.
+2.  Attempt 5 is rejected with CallNotPermittedException. Retry ignores it and the fallback runs. This first request takes about 8s plus the HTTP call time.
+3.  Later requests within 110s go to the fallback almost immediately.
+4.  After 110s, the next calls are trials (half-open). These can wait for the full timeout.
+    Mistakes we hit
+    • failure-rete-threshold is a typo for failure-rate-threshold.
+    • gnore-exceptions is a typo for ignore-exceptions.
+    • Use instances, the current name for backends.
+    • Without ignoring CallNotPermittedException, an open circuit still waits 4 × 2s = 8s.

@@ -22,9 +22,18 @@ class ProductController {
 
     @GetMapping("/{code}")
     ResponseEntity<Product> getProductsByCode(@PathVariable String code) {
+
         return productService
                 .getProductByCode(code)
                 .map(ResponseEntity::ok)
                 .orElseThrow(() -> ProductNotFoundException.forCode(code));
     }
+
+    //    void sleep() {
+    //        try {
+    //            Thread.sleep(1000);
+    //        } catch (InterruptedException e) {
+    //            e.printStackTrace();
+    //        }
+    //    }
 }

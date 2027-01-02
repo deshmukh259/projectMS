@@ -13,12 +13,15 @@ import org.springframework.transaction.annotation.Transactional;
 public class OrderService {
 
     private final OrderRepository orderRepository;
+    private final OrderValidator orderValidator;
 
-    public OrderService(OrderRepository orderRepository) {
+    public OrderService(OrderRepository orderRepository, OrderValidator orderValidator) {
         this.orderRepository = orderRepository;
+        this.orderValidator = orderValidator;
     }
 
     public CreateOrderResponse createOrder(String userName, CreateOrderRequest request) {
+        orderValidator.validate(request);
         OrderEntity orderEntity = OrderMapper.convertToEntity(request);
         orderEntity.setUserName(userName);
         OrderEntity savedEntity = orderRepository.save(orderEntity);

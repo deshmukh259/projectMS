@@ -24,10 +24,29 @@ management:
 
 # ORDER service configuration
 orders:
+  catalog-service-url: http://localhost:8089
   order-events-exchange: orders-exchange
   new-orders-queue: new-orders
   delivered-orders-queue: delivered-orders
   cancelled-orders-queue: cancelled-orders
   error-orders-queue: error-orders
 
-##
+resilience4j:
+  retry:
+    backends:
+      catalog-service:
+        max-attempts: 5
+        wait-duration: 2s
+        retry-exception-predicate: com.pd.boot_order_service.web.exception.Ignore4xxPredicate # this will ignore bad request from retries
+        ignore-exceptions: # [o not retry when the circuit is open] here this is very important , when circuit is open that tim it will wait for 4*2 sec  when we provide  ignore-exceptions then it will not wait , it will immediately return without wait
+          - io.github.resilience4j.circuitbreaker.CallNotPermittedException
+  circuitbreaker:
+    backends:
+      catalog-service:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 6
+        minimum-number-of-calls: 4
+        wait-duration-in-open-state: 110s
+        permitted-number-of-calls-in-half-open-state: 2
+        failure-rete-threshold: 50
+
